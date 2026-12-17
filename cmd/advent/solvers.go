@@ -43,4 +43,20 @@ var solvers = map[string]Solver{
 
 		return fmt.Sprintf("%d,%d", light.X, light.Y), nil
 	},
+	"7": func(r io.Reader) (any, error) {
+		shovel, err := advent2026.FindLocation(r, "SHOVEL")
+		if err != nil {
+			return nil, err
+		}
+
+		return fmt.Sprintf("%d,%d", shovel.X, shovel.Y), nil
+	},
+	"7.2": func(r io.Reader) (any, error) {
+		x, err := advent2026.SolveLocation(r, "X")
+		if err != nil {
+			return nil, err
+		}
+
+		return fmt.Sprintf("%d,%d", x.X, x.Y), nil
+	},
 }

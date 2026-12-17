@@ -1,9 +1,11 @@
 package main
 
 import (
+	"fmt"
 	"io"
 
 	"github.com/willmadison/advent/advent2026"
+	"github.com/willmadison/advent/internal/location"
 )
 
 // Solver solves one part of a puzzle from its input, returning the answer to
@@ -26,4 +28,19 @@ var solvers = map[string]Solver{
 	"4.2": func(r io.Reader) (any, error) { return advent2026.MinInstructionsForGiantBarcode(r) },
 	"5":   func(r io.Reader) (any, error) { return advent2026.SumReachableMicrowaveValues(r) },
 	"5.2": func(r io.Reader) (any, error) { return advent2026.SumAllReachableMicrowaveValues(r) },
+	"6":   func(r io.Reader) (any, error) { return advent2026.FindMiddleLight(r) },
+	"6.2": func(r io.Reader) (any, error) {
+		anchors := map[int]location.Point{
+			1: {X: 47, Y: 30},
+			2: {X: 29, Y: 59},
+			3: {X: 56, Y: 35},
+		}
+
+		light, err := advent2026.LocateLight(r, anchors, 2026)
+		if err != nil {
+			return nil, err
+		}
+
+		return fmt.Sprintf("%d,%d", light.X, light.Y), nil
+	},
 }

@@ -59,4 +59,6 @@ var solvers = map[string]Solver{
 
 		return fmt.Sprintf("%d,%d", x.X, x.Y), nil
 	},
+	"8":    func(r io.Reader) (any, error) { return advent2026.GeneratePassword(r) },
+	"8.2":  func(r io.Reader) (any, error) { return advent2026.GeneratePasswordWithOffset(r) },
 }

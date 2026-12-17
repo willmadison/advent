@@ -43,7 +43,12 @@ func (g RangeGroup) normalize() RangeGroup {
 		}
 
 		last := &merged[n-1]
-		if r.Start <= last.End {
+		// Ranges are inclusive, sorted by start, so r overlaps last when
+		// r.Start <= last.End. They can also touch with no integer between them
+		// (0-4 then 5-9), which should merge too: that is r.Start == last.End+1.
+		// Both cases are r.Start <= last.End+1, written as r.Start-1 <= last.End
+		// because last.End+1 would overflow when last.End is MaxInt64.
+		if r.Start-1 <= last.End {
 			if r.End > last.End {
 				last.End = r.End
 			}
@@ -105,4 +110,46 @@ func ParseRange(s string) Range {
 	end, _ := strconv.ParseInt(parts[1], 10, 64)
 
 	return Range{Start: start, End: end}
+}
+
+// Normalized is the group sorted and with overlapping ranges merged.
+func (g RangeGroup) Normalized() RangeGroup {
+	return g.normalize()
+}
+
+// Within is the part of the group that lies inside the given range.
+func (g RangeGroup) Within(bounds Range) RangeGroup {
+	var within RangeGroup
+
+	for _, r := range g {
+		clipped := Range{Start: max(r.Start, bounds.Start), End: min(r.End, bounds.End)}
+
+		if clipped.End >= clipped.Start {
+			within = append(within, clipped)
+		}
+	}
+
+	return within
+}
+
+// Without is the part of the group that lies outside the given range.
+func (g RangeGroup) Without(excluded Range) RangeGroup {
+	var remaining RangeGroup
+
+	for _, r := range g {
+		if !r.Overlaps(excluded) {
+			remaining = append(remaining, r)
+			continue
+		}
+
+		if r.Start < excluded.Start {
+			remaining = append(remaining, Range{Start: r.Start, End: excluded.Start - 1})
+		}
+
+		if r.End > excluded.End {
+			remaining = append(remaining, Range{Start: excluded.End + 1, End: r.End})
+		}
+	}
+
+	return remaining
 }

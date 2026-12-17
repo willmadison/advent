@@ -20,4 +20,6 @@ var solvers = map[string]Solver{
 	"1.2": func(r io.Reader) (any, error) { return advent2026.ProductOfThreeLeastCommonIDs(r) },
 	"2":   func(r io.Reader) (any, error) { return advent2026.WaypointDistance(r) },
 	"2.2": func(r io.Reader) (any, error) { return advent2026.MaxWaypointDistance(r) },
+	"3":   func(r io.Reader) (any, error) { return advent2026.CountTreeSquares(r) },
+	"3.2": func(r io.Reader) (any, error) { return advent2026.CountRotatedTreeSquares(r) },
 }

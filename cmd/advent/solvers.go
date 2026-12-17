@@ -2,6 +2,8 @@ package main
 
 import (
 	"io"
+
+	"github.com/willmadison/advent/advent2026"
 )
 
 // Solver solves one part of a puzzle from its input, returning the answer to
@@ -14,4 +16,6 @@ type Solver func(io.Reader) (any, error)
 //
 //	"1": func(r io.Reader) (any, error) { return advent2026.CountThings(r) },
 var solvers = map[string]Solver{
+	"1":   func(r io.Reader) (any, error) { return advent2026.ProductOfThreeMostCommonIDs(r) },
+	"1.2": func(r io.Reader) (any, error) { return advent2026.ProductOfThreeLeastCommonIDs(r) },
 }

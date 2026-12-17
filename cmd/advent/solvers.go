@@ -18,4 +18,6 @@ type Solver func(io.Reader) (any, error)
 var solvers = map[string]Solver{
 	"1":   func(r io.Reader) (any, error) { return advent2026.ProductOfThreeMostCommonIDs(r) },
 	"1.2": func(r io.Reader) (any, error) { return advent2026.ProductOfThreeLeastCommonIDs(r) },
+	"2":   func(r io.Reader) (any, error) { return advent2026.WaypointDistance(r) },
+	"2.2": func(r io.Reader) (any, error) { return advent2026.MaxWaypointDistance(r) },
 }

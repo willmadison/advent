@@ -67,4 +67,5 @@ var solvers = map[string]Solver{
 	"10.2": func(r io.Reader) (any, error) { return advent2026.ProductOfMinBroadcastInstructions(r) },
 	"11":   func(r io.Reader) (any, error) { return advent2026.LocateItem(r, 2026) },
 	"11.2": func(r io.Reader) (any, error) { return advent2026.CountLocationsForItem(r, 2026) },
+	"12":   func(r io.Reader) (any, error) { return advent2026.ShortestWorkshopCrossing(r, 8) },
 }

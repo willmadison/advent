@@ -7,7 +7,6 @@ import (
 	"time"
 
 	"github.com/fatih/color"
-	"github.com/willmadison/advent/advent2022"
 	"github.com/willmadison/advent/internal/problems"
 )
 
@@ -27,9 +26,24 @@ func main() {
 
 	defer response.Close()
 
+	key := os.Getenv("DAY")
+	if part := os.Getenv("PART"); part != "" && part != "1" {
+		key += "." + part
+	}
+
+	solve, ok := solvers[key]
+	if !ok {
+		fmt.Printf("no solver registered for %q in cmd/advent/solvers.go\n", key)
+		os.Exit(1)
+	}
+
 	start := time.Now()
 
-	answer, _ := advent2022.GetMaxScenicScore(response)
+	answer, err := solve(response)
+	if err != nil {
+		fmt.Printf("encountered an error solving Day %s: %v\n", os.Getenv("DAY"), err)
+		os.Exit(1)
+	}
 
 	color.Green("=================")
 	color.Green("%v", answer)

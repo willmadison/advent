@@ -1,0 +1,17 @@
+package main
+
+import (
+	"io"
+)
+
+// Solver solves one part of a puzzle from its input, returning the answer to
+// submit. Anything printable works as an answer, which is why it is an any.
+type Solver func(io.Reader) (any, error)
+
+// solvers maps a puzzle day (DAY env var, e.g. "1") to its solver for the
+// current year. Part 2 uses the key "<day>.2" (run with PART=2). Add one line
+// per day as you solve it, e.g.:
+//
+//	"1": func(r io.Reader) (any, error) { return advent2026.CountThings(r) },
+var solvers = map[string]Solver{
+}

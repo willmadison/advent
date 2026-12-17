@@ -22,4 +22,6 @@ var solvers = map[string]Solver{
 	"2.2": func(r io.Reader) (any, error) { return advent2026.MaxWaypointDistance(r) },
 	"3":   func(r io.Reader) (any, error) { return advent2026.CountTreeSquares(r) },
 	"3.2": func(r io.Reader) (any, error) { return advent2026.CountRotatedTreeSquares(r) },
+	"4":   func(r io.Reader) (any, error) { return advent2026.TotalBarcodePrinterInstructions(r) },
+	"4.2": func(r io.Reader) (any, error) { return advent2026.MinInstructionsForGiantBarcode(r) },
 }

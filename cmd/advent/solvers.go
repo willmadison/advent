@@ -61,4 +61,6 @@ var solvers = map[string]Solver{
 	},
 	"8":    func(r io.Reader) (any, error) { return advent2026.GeneratePassword(r) },
 	"8.2":  func(r io.Reader) (any, error) { return advent2026.GeneratePasswordWithOffset(r) },
+	"9":    func(r io.Reader) (any, error) { return advent2026.PrintTime(r) },
+	"9.2":  func(r io.Reader) (any, error) { return advent2026.PrintTimeOfRepairedBoard(r) },
 }

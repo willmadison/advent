@@ -24,4 +24,6 @@ var solvers = map[string]Solver{
 	"3.2": func(r io.Reader) (any, error) { return advent2026.CountRotatedTreeSquares(r) },
 	"4":   func(r io.Reader) (any, error) { return advent2026.TotalBarcodePrinterInstructions(r) },
 	"4.2": func(r io.Reader) (any, error) { return advent2026.MinInstructionsForGiantBarcode(r) },
+	"5":   func(r io.Reader) (any, error) { return advent2026.SumReachableMicrowaveValues(r) },
+	"5.2": func(r io.Reader) (any, error) { return advent2026.SumAllReachableMicrowaveValues(r) },
 }

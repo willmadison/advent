@@ -38,4 +38,5 @@ func TestGetMaxScenicScore(t *testing.T) {
 	assert.Nil(t, err)
 
 	assert.Equal(t, expectedScenicScore, scenicScore)
+
 }
